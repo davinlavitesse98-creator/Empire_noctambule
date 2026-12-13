@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPEREUR NOCTAMBULE</title>
+<style>
+  *{box-sizing:border-box;font-family:'Courier New',monospace}
+  body{margin:0;background:#000;color:#00ff88;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%, #1a0033, #000 70%);z-index:-1}
+  .container{max-width:480px;margin:0 auto;padding:20px}
+  h1{text-align:center;font-size:24px;color:#fff;text-shadow:0 0 15px #a100ff,0 0 25px #00ff88;line-height:1.3}
+  .card{background:rgba(10,10,25,.9);border:1px solid #00ff88;border-radius:15px;padding:18px;margin:15px 0;box-shadow:0 0 20px #00ff8855}
+  input{width:100%;padding:12px;margin:8px 0;background:#000;color:#00ff88;border:1px solid #a100ff;border-radius:8px;outline:none;font-size:15px}
+  input::placeholder{color:#00ff8866}
+  button{width:100%;padding:14px;background:linear-gradient(90deg,#a100ff,#00ff88);color:#000;font-weight:900;border:none;border-radius:10px;cursor:pointer;font-size:16px;margin-top:10px}
+  button:active{transform:scale(.97)}
+  .hidden{display:none}
+  .panel-btn{background:#111;border:1px solid #a100ff;color:#fff;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer;text-align:left}
+  .panel-btn b{color:#00ff88}
+  .log{background:#000;border:1px solid #333;height:180px;overflow:hidden;padding:10px;font-size:12px;line-height:1.6;color:#00ff88}
+  .big{font-size:38px;text-align:center;color:#ff0044;text-shadow:0 0 20px red;font-weight:900}
+  .progress{height:18px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0%;background:linear-gradient(90deg,#a100ff,#00ff88,#ff0044);transition:width .1s}
+  .badge{text-align:center;font-size:11px;color:#888;margin-top:10px}
+  .version{text-align:center;color:#a100ff;font-size:12px;letter-spacing:2px}
+  .glitch{animation:glitch .3s infinite}
+  @keyframes glitch{0%{transform:translateX(0)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="container">
+
+<div id="lock" class="card">
+  <h1>EMPEREUR<br>NOCTAMBULE ⚔️🇬🇦🇫🇷♾️📵👑🌙</h1>
+  <p class="version">★ MISE À JOUR V2 - EMPEREUR NOCTAMBULE ★</p>
+  <p style="text-align:center;color:#fff">🔐 SIMULATION FICTIVE - AUCUN VRAI SIGNALEMENT</p>
+  <p style="text-align:center">Entre le code à 6 chiffres :</p>
+  <input id="codeInput" type="password" maxlength="6" placeholder="••••••" inputmode="numeric">
+  <button onclick="unlock()">DÉBLOQUER L'EMPIRE</button>
+  <p id="codeError" style="color:red;text-align:center"></p>
+  <p class="badge">SIMULATION POUR FRIMER ENTRE POTES - NE PAS UTILISER SUR DE VRAIS NUMÉROS</p>
+</div>
+
+<div id="home" class="hidden">
+  <h1 class="glitch">EMPEREUR<br>NOCTAMBULE ⚔️🌙</h1>
+  <p class="version">MISE À JOUR V2</p>
+  <p style="text-align:center;color:#fff">Choisis ton panel de simulation :</p>
+  <div class="panel-btn" onclick="openPanel('SPAM')">📵 <b>PANEL SPAM</b><br><small>Simulation de spam fictif</small></div>
+  <div class="panel-btn" onclick="openPanel('BAN')">🚫 <b>PANEL BAN</b><br><small>Simulation de bannissement fictif</small></div>
+  <div class="panel-btn" onclick="openPanel('CRASH')">💥 <b>PANEL CRASH</b><br><small>Simulation de crash fictif</small></div>
+  <div class="panel-btn" onclick="openPanel('PIRATAGE')">👑 <b>PANEL PIRATAGE</b><br><small>Simulation de piratage fictif</small></div>
+  <div class="panel-btn" onclick="openPanel('GROUPE')">👥 <b>PANEL GROUPE / CHAÎNE</b><br><small>Simulation sur groupe fictif</small></div>
+</div>
+
+<div id="panel" class="hidden card">
+  <h2 id="panelTitle" style="text-align:center;color:#fff">PANEL</h2>
+  <label>Nom fictif de la cible (inventé) :</label>
+  <input id="targetName" placeholder="Ex: Seigneur Sombre Fictif">
+  <label>Numéro FICTIF de simulation :</label>
+  <input id="targetNum" placeholder="Ex: 0000000000 - FICTIF">
+  <label>Nom fictif du groupe / chaîne :</label>
+  <input id="groupName" placeholder="Ex: Empire Test">
+  <label>Lien FICTIF du groupe :</label>
+  <input id="groupLink" placeholder="Ex: https://fictif.empire/test">
+  <button onclick="startAttack()">⚔️ LANCER LA SIMULATION ⚔️</button>
+  <button onclick="backHome()" style="background:#222;color:#fff">⬅ RETOUR</button>
+  <div style="margin-top:15px">
+    <div style="display:flex;justify-content:space-between"><span>Rapports simulés :</span><b><span id="count">0</span> / 80 000</b></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div id="status" style="text-align:center;color:#fff">En attente...</div>
+    <div id="banned" class="big hidden">⛔ NUMÉRO BANNI ⛔<br><span style="font-size:16px;color:#fff">SIMULATION TERMINÉE</span></div>
+  </div>
+  <div class="log" id="log">> Système prêt...<br>> En attente de lancement...</div>
+</div>
+
+</div>
+<script>
+const SECRET_CODE = "123456";
+let count = 0, interval = null;
+function unlock(){
+  const v = document.getElementById('codeInput').value;
+  if(v === SECRET_CODE){
+    document.getElementById('lock').classList.add('hidden');
+    document.getElementById('home').classList.remove('hidden');
+  } else {
+    document.getElementById('codeError').innerText = "❌ Code incorrect, accès refusé.";
+  }
+}
+function openPanel(name){
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('panel').classList.remove('hidden');
+  document.getElementById('panelTitle').innerText = "PANEL " + name + " - SIMULATION";
+  resetSim();
+}
+function backHome(){
+  clearInterval(interval);
+  document.getElementById('panel').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+}
+function resetSim(){
+  count = 0;
+  document.getElementById('count').innerText = "0";
+  document.getElementById('bar').style.width = "0%";
+  document.getElementById('status').innerText = "En attente...";
+  document.getElementById('banned').classList.add('hidden');
+  document.getElementById('log').innerHTML = "> Système prêt...<br>";
+}
+function startAttack(){
+  const name = document.getElementById('targetName').value || "Cible Fictive";
+  const log = document.getElementById('log');
+  clearInterval(interval);
+  resetSim();
+  document.getElementById('status').innerText = "⚔️ Simulation en cours sur : " + name + " (FICTIF)";
+  log.innerHTML += "> Lancement simulation EMPEREUR NOCTAMBULE sur " + name + " [FICTIF]<br>";
+  log.innerHTML += "> Aucun vrai signalement envoyé - mode démo<br>";
+  interval = setInterval(()=>{
+    count += Math.floor(Math.random()*800) + 350;
+    if(count >= 80000){
+      count = 80000;
+      clearInterval(interval);
+      document.getElementById('status').innerText = "✅ Simulation terminée";
+      document.getElementById('banned').classList.remove('hidden');
+      log.innerHTML += "> 80000 rapports SIMULÉS atteints<br>> ⛔ NUMÉRO BANNI [SIMULATION]<br>";
+      log.scrollTop = log.scrollHeight;
+    }
+    document.getElementById('count').innerText = count.toLocaleString('fr-FR');
+    document.getElementById('bar').style.width = (count/80000*100) + "%";
+    if(Math.random() > 0.7){
+      log.innerHTML += "> Rapport simulé #" + count + " envoyé [FAUX]<br>";
+      log.scrollTop = log.scrollHeight;
+    }
+  }, 30);
+}
+</script>
+</body>
+</html>
